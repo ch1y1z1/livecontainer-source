@@ -1,0 +1,12 @@
+{
+  "name": "ch1y1z1 Apps",
+  "identifier": "dev.ch1y1z1.livecontainer-source",
+  "subtitle": "Personal iOS app source for LiveContainer & SideStore",
+  "description": "AltStore / LiveContainer compatible source automatically aggregated from GitHub Releases.",
+  "iconURL": "https://raw.githubusercontent.com/ch1y1z1/luci-shell/main/resources/icon.png",
+  "tintColor": "#1A56DB",
+  "website": "https://github.com/ch1y1z1/livecontainer-source",
+  "sourceURL": "https://ch1y1z1.github.io/livecontainer-source/apps.json",
+  "apps": [],
+  "news": []
+}

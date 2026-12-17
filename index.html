@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ch1y1z1 Apps — LiveContainer Source</title>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --bg: #f3f5f8;
+      --surface: #ffffff;
+      --border: #dde2eb;
+      --ink: #10151e;
+      --muted: #5b6577;
+      --accent: #1a56db;
+      --accent-hover: #1444b3;
+      --accent-soft: #ebf2ff;
+      --ok: #0e8a5f;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f141d;
+        --surface: #171d29;
+        --border: #283244;
+        --ink: #f1f5f9;
+        --muted: #94a3b8;
+        --accent: #4c8dff;
+        --accent-hover: #3b7be8;
+        --accent-soft: #1b2a47;
+        --ok: #34d399;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "PingFang SC", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.55;
+      padding: 28px 16px 48px;
+    }
+    .wrap { max-width: 720px; margin: 0 auto; }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      margin-bottom: 18px;
+    }
+    h1 { margin: 0 0 6px; font-size: 24px; letter-spacing: -0.02em; }
+    .sub { margin: 0 0 18px; color: var(--muted); font-size: 14px; }
+    .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+    .btn-primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--accent-hover); }
+    .url-box {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .url-box code {
+      flex: 1;
+      overflow-x: auto;
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 12.5px;
+      white-space: nowrap;
+    }
+    .copy-msg { font-size: 12px; color: var(--ok); margin-left: 6px; }
+    .section-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin: 22px 4px 10px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 12px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+    .card img {
+      width: 56px;
+      height: 56px;
+      border-radius: 13px;
+      flex-shrink: 0;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .card-body { flex: 1; min-width: 0; }
+    .card-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .app-name { font-size: 17px; font-weight: 700; margin: 0; }
+    .pill {
+      font-family: ui-monospace, "SF Mono", Menlo, monospace;
+      font-size: 12px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+    .meta { font-size: 12.5px; color: var(--muted); margin: 4px 0 8px; }
+    .desc { font-size: 13.5px; margin: 0 0 10px; }
+    .tip {
+      font-size: 13px;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="hero">
+      <h1 id="source-name">ch1y1z1 Apps</h1>
+      <p class="sub" id="source-sub">LiveContainer / SideStore 个人应用聚合源（自动同步 GitHub Releases）</p>
+      <div class="actions">
+        <a class="btn btn-primary" id="lc-link" href="#">一键添加到 LiveContainer</a>
+        <a class="btn" id="ss-link" href="#">添加到 SideStore</a>
+        <a class="btn" href="./apps.json" target="_blank" rel="noopener">查看 apps.json</a>
+      </div>
+      <div class="url-box">
+        <code id="source-url">https://ch1y1z1.github.io/livecontainer-source/apps.json</code>
+        <button class="btn" type="button" id="copy-btn">复制地址</button>
+      </div>
+    </section>
+
+    <div class="section-title">已收录应用</div>
+    <div id="apps">加载中…</div>
+
+    <section class="tip">
+      <strong>更新方式（LiveContainer）：</strong>发版后进入 LiveContainer → <strong>Sources</strong> 下拉或点击刷新，确认应用卡片显示最新版本号，点 <strong>Install</strong> 并在弹窗中选择 <strong>Replace（覆盖安装）</strong>，容器内数据与 Keychain 凭据会自动保留。
+    </section>
+  </main>
+
+  <script>
+    const sourceUrl = new URL("./apps.json", window.location.href).href;
+    document.getElementById("source-url").textContent = sourceUrl;
+    document.getElementById("lc-link").href = "livecontainer://source?url=" + encodeURIComponent(sourceUrl);
+    document.getElementById("ss-link").href = "sidestore://source?url=" + encodeURIComponent(sourceUrl);
+
+    document.getElementById("copy-btn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(sourceUrl);
+        document.getElementById("copy-btn").textContent = "已复制";
+        setTimeout(() => { document.getElementById("copy-btn").textContent = "复制地址"; }, 1800);
+      } catch {
+        window.prompt("请复制源地址：", sourceUrl);
+      }
+    });
+
+    function fmtSize(bytes) {
+      if (!bytes) return "";
+      const mb = bytes / (1024 * 1024);
+      return mb >= 1 ? mb.toFixed(1) + " MB" : Math.round(bytes / 1024) + " KB";
+    }
+
+    function escapeHtml(s) {
+      return String(s || "").replace(/[&<>"']/g, (c) => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      })[c]);
+    }
+
+    fetch("./apps.json", { cache: "no-cache" })
+      .then((r) => r.json())
+      .then((src) => {
+        if (src.name) document.getElementById("source-name").textContent = src.name;
+        if (src.subtitle) document.getElementById("source-sub").textContent = src.subtitle;
+        const root = document.getElementById("apps");
+        if (!src.apps || !src.apps.length) {
+          root.innerHTML = '<div class="tip">暂无已发布的 iOS 应用版本，待对应仓库发布首个 GitHub Release 后自动出现。</div>';
+          return;
+        }
+        root.innerHTML = src.apps.map((app) => {
+          const latest = (app.versions && app.versions[0]) || {};
+          const ver = latest.version || app.version || "";
+          const build = latest.buildNumber || latest.buildVersion || "";
+          const badge = build ? `v${ver} (${build})` : `v${ver}`;
+          const date = (latest.date || app.versionDate || "").slice(0, 10);
+          const size = fmtSize(latest.size || app.size);
+          const dl = latest.downloadURL || app.downloadURL || "#";
+          return `
+            <article class="card">
+              ${app.iconURL ? `<img src="${escapeHtml(app.iconURL)}" alt="${escapeHtml(app.name)}">` : ""}
+              <div class="card-body">
+                <div class="card-head">
+                  <h2 class="app-name">${escapeHtml(app.name)}</h2>
+                  <span class="pill">${escapeHtml(badge)}</span>
+                </div>
+                <div class="meta">${escapeHtml(app.bundleIdentifier)}${date ? " · " + escapeHtml(date) : ""}${size ? " · " + escapeHtml(size) : ""}</div>
+                <p class="desc">${escapeHtml(app.localizedDescription || app.subtitle || "")}</p>
+                <a class="btn" href="${escapeHtml(dl)}">直接下载 IPA</a>
+              </div>
+            </article>
+          `;
+        }).join("");
+      })
+      .catch((err) => {
+        document.getElementById("apps").innerHTML = `<div class="tip">读取 apps.json 失败：${escapeHtml(err.message)}</div>`;
+      });
+  </script>
+</body>
+</html>

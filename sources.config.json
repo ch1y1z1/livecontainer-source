@@ -1,0 +1,28 @@
+{
+  "name": "ch1y1z1 Apps",
+  "identifier": "dev.ch1y1z1.livecontainer-source",
+  "subtitle": "Personal iOS app source for LiveContainer & SideStore",
+  "description": "AltStore / LiveContainer compatible source automatically aggregated from GitHub Releases.",
+  "website": "https://github.com/ch1y1z1/livecontainer-source",
+  "sourceURL": "https://ch1y1z1.github.io/livecontainer-source/apps.json",
+  "iconURL": "https://raw.githubusercontent.com/ch1y1z1/luci-shell/main/resources/icon.png",
+  "tintColor": "#1A56DB",
+  "maxVersionsPerApp": 20,
+  "apps": [
+    {
+      "repo": "ch1y1z1/luci-shell",
+      "name": "LuCI Shell",
+      "bundleIdentifier": "dev.ch1y1z1.lucishell",
+      "developerName": "ch1y1z1",
+      "subtitle": "OpenWrt LuCI 免密安全壳客户端",
+      "localizedDescription": "个人自用跨端 OpenWrt LuCI 免密安全壳：支持有序多 IP 并发探活、SPKI 公钥固定防钓鱼、本地回环反代无感重登与系统钥匙串加密存储。",
+      "iconURL": "https://raw.githubusercontent.com/ch1y1z1/luci-shell/main/resources/icon.png",
+      "tintColor": "#1A56DB",
+      "category": "utilities",
+      "ipaAssetPattern": "^luci-shell-.*\\.ipa$",
+      "metadataAssetName": "ios-metadata.json",
+      "minOSVersion": "17.0",
+      "includePrereleases": false
+    }
+  ]
+}
