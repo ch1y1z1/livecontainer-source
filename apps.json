@@ -7,6 +7,35 @@
   "tintColor": "#1A56DB",
   "website": "https://github.com/ch1y1z1/livecontainer-source",
   "sourceURL": "https://ch1y1z1.github.io/livecontainer-source/apps.json",
-  "apps": [],
+  "apps": [
+    {
+      "name": "LuCI Shell",
+      "bundleIdentifier": "dev.ch1y1z1.lucishell",
+      "developerName": "ch1y1z1",
+      "subtitle": "OpenWrt LuCI 免密安全壳客户端",
+      "localizedDescription": "个人自用跨端 OpenWrt LuCI 免密安全壳：支持有序多 IP 并发探活、SPKI 公钥固定防钓鱼、本地回环反代无感重登与系统钥匙串加密存储。",
+      "iconURL": "https://raw.githubusercontent.com/ch1y1z1/luci-shell/main/resources/icon.png",
+      "tintColor": "#1A56DB",
+      "category": "utilities",
+      "beta": false,
+      "version": "1.1.0",
+      "versionDate": "2026-12-17",
+      "versionDescription": "## LuCI Shell v1.1.0\n\n- **Version**: `1.1.0` (Build `6`)\n- **iOS**: Unsigned `.ipa` for LiveContainer / SideStore / AltStore (`dev.ch1y1z1.lucishell`, iOS 17.0+)\n- **Android**: `arm64-v8a` `.apk`\n- **macOS**: `arm64` `.dmg`\n\nLiveContainer Source URL: `https://ch1y1z1.github.io/livecontainer-source/apps.json`",
+      "downloadURL": "https://github.com/ch1y1z1/luci-shell/releases/download/v1.1.0/luci-shell-1.1.0.ipa",
+      "size": 8279223,
+      "versions": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-17T08:16:13Z",
+          "localizedDescription": "## LuCI Shell v1.1.0\n\n- **Version**: `1.1.0` (Build `6`)\n- **iOS**: Unsigned `.ipa` for LiveContainer / SideStore / AltStore (`dev.ch1y1z1.lucishell`, iOS 17.0+)\n- **Android**: `arm64-v8a` `.apk`\n- **macOS**: `arm64` `.dmg`\n\nLiveContainer Source URL: `https://ch1y1z1.github.io/livecontainer-source/apps.json`",
+          "downloadURL": "https://github.com/ch1y1z1/luci-shell/releases/download/v1.1.0/luci-shell-1.1.0.ipa",
+          "size": 8279223,
+          "minOSVersion": "17.0",
+          "buildNumber": "6",
+          "buildVersion": "6"
+        }
+      ]
+    }
+  ],
   "news": []
 }
